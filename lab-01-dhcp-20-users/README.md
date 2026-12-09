@@ -70,7 +70,7 @@ On each PC: **Desktop → IP Configuration → select DHCP**.
 
 After setting the PCs to DHCP, I checked each one and confirmed that every PC received an IP address from the pool.
 
-![PC receiving IP address](screenshots/pc-ip-result.png)
+![PC receiving IP address](Screenshot%20From%202026-12-08%2019-12-56.png)
 
 ## Results
 
@@ -80,7 +80,6 @@ After setting the PCs to DHCP, I checked each one and confirmed that every PC re
 
 ## What I Learned
 
-- How to calculate a subnet for a specific number of hosts
 - How to configure a router interface and bring the port up
 - How to create and configure a DHCP pool on a Cisco router
 - How the `default-router` in a DHCP pool relates to the gateway
@@ -89,9 +88,3 @@ After setting the PCs to DHCP, I checked each one and confirmed that every PC re
 ## Tools Used
 
 - Cisco Packet Tracer
-
-## Possible Improvements
-
-- Exclude the gateway address from the pool using `ip dhcp excluded-address`
-- Add a DNS server to the pool with `dns-server`
-- Check assigned leases on the router with `show ip dhcp binding`
