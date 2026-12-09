@@ -19,8 +19,7 @@ DHCP (Dynamic Host Configuration Protocol) is a network service that automatical
 | PCs (DHCP clients) | 20 | Receive IP addresses automatically |
 | PC (management) | 1 | Connected to the router to configure it |
 
-![Network Topology](screenshots/topology.png)
-
+![Network Topology](Screenshot%20From%202026-12-08%2019-10-47.png)
 ## Subnetting
 
 I calculated the subnet to fit 20 users.
