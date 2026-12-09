@@ -60,7 +60,7 @@ Router(dhcp-config)# exit
 - `network` defines which addresses are in the pool.
 - `default-router` tells clients which gateway to use. This is the same IP I set on the router interface.
 
-![Router Configuration](screenshots/router-config.png)
+![Router Configuration](Screenshot%20From%202026-12-08%2019-11-14.png)
 
 ### 3. Set the PCs to use DHCP
 
