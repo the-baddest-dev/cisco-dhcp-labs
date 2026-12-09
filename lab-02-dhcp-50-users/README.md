@@ -11,7 +11,7 @@ This lab builds on [Lab 1](../lab-01-dhcp-20-users/README.md). I used one router
 
 I used 3 switches per network because a single switch only has 24 ports.
 
-![Network Topology](topology.png)
+![Network Topology](network.png)
 
 ## Subnetting
 
@@ -19,8 +19,8 @@ I used 3 switches per network because a single switch only has 24 ports.
 
 | Network | Network ID | Subnet Mask | Gateway |
 |---|---|---|---|
-| Network 1 | `[NETWORK ID 1]/26` | 255.255.255.192 | `[GATEWAY 1]` |
-| Network 2 | `[NETWORK ID 2]/26` | 255.255.255.192 | `[GATEWAY 2]` |
+| Network 1 | `192.168.10.0/26` | 255.255.255.192 | `192.168.10.1` |
+| Network 2 | `192.168.10.64/26` | 255.255.255.192 | `192.168.10.65` |
 
 ## Cabling
 
@@ -36,34 +36,31 @@ The same steps as Lab 1, done twice: one router interface and one DHCP pool for 
 
 ```
 interface [INTERFACE 1]
- ip address [GATEWAY 1] 255.255.255.192
+ ip address 192.168.10.1 255.255.255.192
  no shutdown
 interface [INTERFACE 2]
- ip address [GATEWAY 2] 255.255.255.192
+ ip address 192.168.10.65 255.255.255.192
  no shutdown
 
 ip dhcp pool [POOL 1]
- network [NETWORK ID 1] 255.255.255.192
- default-router [GATEWAY 1]
+ network 192.168.10.0 255.255.255.192
+ default-router 192.168.10.1
 ip dhcp pool [POOL 2]
- network [NETWORK ID 2] 255.255.255.192
- default-router [GATEWAY 2]
+ network 192.168.10.64 255.255.255.192
+ default-router 192.168.10.65
 ```
 
 ## Verification
 
 **A PC in Network 1 received an IP address:**
 
-![PC in Network 1](pc-network1-ip.png)
+![PC in Network 1](first.png)
 
 **A PC in Network 2 received an IP address:**
 
-![PC in Network 2](pc-network2-ip.png)
+![PC in Network 2](second.png)
 
 ## What I Learned
 
-- How to subnet for 50 users and split a network into 4 subnets
 - How to run two DHCP pools on one router
-- Why 50 devices need more than one 24-port switch
-- When to use straight-through and crossover cables
 - What Auto-MDIX is and why a wrong cable can still work on modern switches
